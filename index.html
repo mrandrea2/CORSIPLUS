@@ -258,9 +258,98 @@
     *,*:before,*:after{animation:none!important;transition:none!important}
     .ticker .dup{display:none}
   }
+  /* ---------- ACCESSO ---------- */
+  #login{position:fixed;inset:0;z-index:80;overflow:auto;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px 16px;
+    background:radial-gradient(120% 120% at 100% 0%,#1F6B3A 0%,#0E3A1C 55%,#0A2A14 100%)}
+  #login:before{content:"";position:fixed;inset:-40%;opacity:.12;pointer-events:none;
+    background:repeating-linear-gradient(115deg,#fff 0 2px,transparent 2px 46px);animation:court 28s linear infinite}
+  .lg{position:relative;width:100%;max-width:420px;text-align:center}
+  .lg .ball{position:relative;right:auto;bottom:auto;margin:0 auto 6px;width:64px;height:64px}
+  .lg h1{font-size:54px}
+  .lg .brand{margin-top:4px}
+  .lgcard{background:#fff;color:var(--ink);border-radius:22px;padding:22px 18px;margin-top:22px;box-shadow:0 20px 50px rgba(0,0,0,.35);text-align:left;animation:rise .5s ease both}
+  .lgcard h2{margin:0 0 4px;font-size:26px}
+  .lgcard p{margin:0;color:var(--mut);font-size:15px;line-height:1.4}
+  .lgcard label{display:block;margin-top:16px;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;letter-spacing:1.5px;font-size:15px;color:var(--dark)}
+  #pwd{width:100%;margin-top:6px;padding:16px;border:2px solid var(--line);border-radius:14px;font-size:30px;letter-spacing:8px;text-align:center;
+    font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;color:var(--ink);background:#FBFAF6}
+  #pwd:focus{outline:none;border-color:var(--dark2);background:#fff}
+  .lgcard .btn{--mc:var(--terra);margin-top:14px;font-size:22px}
+  .lghelp{margin-top:14px;background:var(--pale);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--dark)}
+  .lgerr{margin-top:12px;color:#842029;font-weight:700;font-size:15px;min-height:1px}
+  .chooser .btn{--mc:var(--dark)}
+  .shake{animation:shake .4s ease}
+  @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
+  .hdbtns{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+
+  /* ---------- TESSERA E BANNER "LA MIA PAGINA" ---------- */
+  .tile.t-me{grid-column:1/-1;min-height:84px;flex-direction:row;align-items:center;gap:14px;font-size:22px!important;
+    background:linear-gradient(120deg,#0E3A1C,#C4553B,#0E3A1C);background-size:250% 100%;animation:flow 8s ease infinite}
+  .tile.t-me small{display:block;font-family:"Barlow",sans-serif;font-weight:600;font-size:13px;letter-spacing:0;opacity:.9;white-space:normal}
+  .tile.t-me .go{margin-left:auto;font-size:30px;animation:nudge 1.4s ease-in-out infinite}
+  @keyframes nudge{50%{transform:translateX(5px)}}
+  .mebanner{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;width:100%;margin-top:16px;padding:16px;border:0;border-radius:var(--r);
+    cursor:pointer;text-align:left;color:#fff;box-shadow:var(--shadow);background:linear-gradient(120deg,#C4553B,#E07A52)}
+  .mebanner:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:shine 3.2s ease-in-out infinite}
+  @keyframes shine{0%{left:-60%}60%,100%{left:130%}}
+  .mebanner .ic{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .mebanner .ic svg.i{width:30px;height:30px}
+  .mebanner b{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:24px;letter-spacing:.5px;line-height:1}
+  .mebanner span{display:block;font-size:14px;margin-top:4px;opacity:.95}
+  .mebanner .go{margin-left:auto;font-size:30px;animation:nudge 1.4s ease-in-out infinite}
+
+  /* ---------- PAGINA PERSONALE ---------- */
+  .mehero{position:relative;overflow:hidden;color:#fff;border-radius:var(--r);padding:20px 18px;margin-top:16px;box-shadow:var(--shadow);
+    background:linear-gradient(120deg,#0E3A1C,#1F6B3A,#2E8B57,#1F6B3A,#0E3A1C);background-size:300% 100%;animation:flow 12s ease infinite}
+  .mehero .lab{font-size:13px;letter-spacing:2px;color:var(--lime);font-weight:700}
+  .mehero .nm{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:clamp(30px,9vw,42px);font-weight:800;line-height:1;margin-top:4px}
+  .mestats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+  .mestats div{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 8px;text-align:center}
+  .mestats b{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:26px;line-height:1}
+  .mestats span{font-size:11px;letter-spacing:.8px;opacity:.85}
+  .badge{display:inline-block;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px;letter-spacing:1px;color:#fff}
+  .lv1{background:#1F6B3A} .lv2{background:#5E9C3A} .lv3{background:#C9971E} .lv4{background:#C4553B} .lv0{background:#9C9588}
+  .tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tcard{background:var(--card);border-radius:16px;padding:12px;box-shadow:var(--shadow);animation:rise .4s ease both}
+  .tcard .tn{font-size:13px;font-weight:700;color:var(--mut);line-height:1.2;min-height:32px}
+  .tcard .tv{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:30px;font-weight:800;color:var(--dark);line-height:1;margin:4px 0 8px}
+  .tcard .tv small{font-size:16px;color:var(--mut);margin-left:2px}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-bottom:8px}
+  .steps i{height:7px;border-radius:4px;background:#ECE7DB;transform-origin:left;animation:grow .6s ease both}
+  .steps i.on.lv1,.steps i.on.lv2,.steps i.on.lv3,.steps i.on.lv4{background:currentColor}
+  .tcard .badge{font-size:11px;padding:3px 9px}
+  .todo{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow);display:flex;gap:12px;animation:rise .4s ease both}
+  .todo .n{flex-shrink:0;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+  .todo b{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:20px;color:var(--dark)}
+  .todo p{margin:3px 0 0;font-size:15px;line-height:1.4}
+  .todo .act{display:inline-block;margin-top:8px;border:0;border-radius:999px;padding:7px 12px;font-weight:800;font-size:13px;color:#fff;background:var(--dark);cursor:pointer}
+  .forti{display:flex;flex-wrap:wrap;gap:6px}
+  .forti span{background:#E3F0E1;color:#1F6B3A;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
+  .mods{display:grid;gap:10px}
+  .modrow{display:grid;grid-template-columns:110px 1fr 34px;align-items:center;gap:10px;font-weight:700}
+  .modrow .mbar{height:14px;border-radius:99px;background:#ECE7DB;overflow:hidden}
+  .modrow .mbar i{display:block;height:100%;border-radius:99px;transform-origin:left;animation:grow .8s cubic-bezier(.2,.8,.2,1) both}
+  .modrow b{text-align:right;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:22px}
+  .advice{border-radius:16px;padding:14px 14px 14px 16px;margin-top:12px;color:#fff;font-size:16px;line-height:1.4;animation:rise .45s ease both}
+  .advice b{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:21px;letter-spacing:.3px;margin-bottom:2px}
+  .advice.ok{background:linear-gradient(120deg,#1F6B3A,#2E8B57)}
+  .advice.go{background:linear-gradient(120deg,#C4553B,#D96B4F)}
+  .advice.info{background:linear-gradient(120deg,#2B5EA7,#3F74BF)}
+  .prossimi{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .prossimi span{background:#F2EFE6;border-radius:999px;padding:6px 11px;font-size:14px;font-weight:600}
+  .staffview{background:#FFF3CD;border:2px solid var(--warn);border-radius:12px;padding:10px 12px;margin-top:14px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .atrow{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+  .atrow:first-child{border-top:0}
+  .atrow .an{font-weight:800;flex:1;min-width:150px}
+  .atrow .ad{font-size:13px;color:var(--mut)}
+  .atrow .ad.miss{color:var(--terra);font-weight:800}
+  .atrow input{width:110px;padding:7px;border:2px solid var(--line);border-radius:8px;font-size:15px;letter-spacing:1px}
 </style>
 </head>
 <body>
+<div id="login" class="hidden"></div>
 
 <header><div class="wrap">
   <div class="hdrow">
@@ -269,7 +358,10 @@
       <h1>Corsi Plus</h1>
       <div class="sub" id="sub"></div>
     </div>
-    <button class="staffpill" id="staffBtn" aria-label="Area preparatori"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>STAFF</button>
+    <div class="hdbtns">
+    <button class="staffpill hidden" id="staffBtn" aria-label="Area preparatori"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>STAFF</button>
+    <button class="staffpill" id="outBtn" aria-label="Esci">ESCI</button>
+    </div>
   </div>
   <div class="ball" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#C8F25A"/><path d="M6 9c6 4 6 18 0 22M34 9c-6 4-6 18 0 22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div>
 </div></header>
@@ -284,6 +376,7 @@
   <div id="setup"></div>
 
   <div class="tiles" role="navigation" aria-label="Sezioni">
+    <button class="tile t-me" data-tab="me"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>LA MIA PAGINA<small>I miei test e le mie presenze ai Plus</small></span><span class="go" aria-hidden="true">›</span></button>
     <button class="tile t-oggi on" data-tab="oggi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15.5" r="2"/></svg>OGGI</button>
     <button class="tile t-sett" data-tab="sett"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"/></svg>SETTIMANA</button>
     <button class="tile t-reg" data-tab="reg"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 6l1.2 1.2L7.5 5M4 12l1.2 1.2L7.5 11M4 18l1.2 1.2L7.5 17"/></svg>REGOLE</button>
@@ -293,14 +386,15 @@
   </div>
 
   <div class="namebar">
-    <label for="atleta">CHI SEI</label>
-    <select id="atleta"><option value="">— scegli il tuo nome —</option></select>
+    <div id="selWrap" class="hidden"><label for="atleta">ISCRIVI O GUARDA COME (STAFF)</label>
+    <select id="atleta"><option value="">— nessun atleta —</option></select></div>
     <div id="hello"></div>
   </div>
   <div id="msg"></div>
 
   <!-- ============ OGGI ============ -->
   <section id="tab-oggi">
+    <div id="meBannerBox"></div>
     <div class="tema" id="tema"></div>
     <h2 id="oggiTitolo">Corsi Plus di oggi</h2>
     <div id="oggiBox"></div>
@@ -313,6 +407,9 @@
     <p class="note" style="margin-top:12px">Ci si iscrive una settimana alla volta: dal sabato si aprono le iscrizioni per la settimana successiva. Il nome di un iscritto non può essere sovrascritto da nessuno.<br>
     Hai sbagliato? Puoi annullare la tua iscrizione entro 15 minuti. Dopo, chiedi a un preparatore.</p>
   </section>
+
+  <!-- ============ LA MIA PAGINA ============ -->
+  <section id="tab-me" class="hidden"><div id="meBox"></div></section>
 
   <!-- ============ AREA PREPARATORI ============ -->
   <section id="tab-staff" class="hidden">
@@ -469,6 +566,7 @@
 
 
 <nav aria-label="Sezioni">
+  <button data-tab="me" aria-label="La mia pagina"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Io</span></button>
   <button data-tab="oggi" class="on" aria-label="Oggi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15.5" r="2"/></svg><span>Oggi</span></button>
   <button data-tab="sett" aria-label="Settimana"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"/></svg><span>Settimana</span></button>
   <button data-tab="reg" aria-label="Regole"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 6l1.2 1.2L7.5 5M4 12l1.2 1.2L7.5 11M4 18l1.2 1.2L7.5 17"/></svg><span>Regole</span></button>
@@ -481,7 +579,7 @@
 /* ===== 1) CONFIGURAZIONE ===== */
 const SUPABASE_URL = "https://aohwnplncgdjwuezepkq.supabase.co";
 const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFvaHducGxuY2dkand1ZXplcGtxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk3OTM5NjcsImV4cCI6MjEwNTM2OTk2N30.sQejsqSlwzKsJ9KSmq4IoWtTit3IHhTN8dMJDuS2Ihs";
-const ADMIN_PIN    = "000000";
+const ADMIN_PIN    = "00000000";   // codice staff (8 zeri)
 
 const ATLETI = [
   "Airenti Alessandro",
@@ -811,7 +909,7 @@ function bind(){
 
 function renderHello(){
   const me=sel.value, el=$("hello");
-  if(!me){ el.innerHTML=""; return; }
+  if(!me){ el.innerHTML=SESS&&SESS.ruolo==="staff"?'<div class="hello"><b>Staff</b><span class="cnt">accesso preparatori</span></div>':""; return; }
   const miei=DATA.filter(function(x){ return x.nome===me; }).length;
   const nome=me.split(" ").slice(1).join(" ")||me;
   el.innerHTML='<div class="hello'+(miei?'':' none')+'"><b>Ciao '+nome+'!</b><span class="cnt">'+
@@ -822,7 +920,8 @@ function renderAll(){
     $("setup").innerHTML='<div class="setup"><b>App non ancora collegata al database.</b><br>'+
       'Inserisci <code>SUPABASE_URL</code> e <code>SUPABASE_KEY</code> in cima a <code>index.html</code>.</div>';
   }
-  renderHello(); renderOggi(); renderSettimana(); bind();
+  renderHello(); renderMeBanner(); renderOggi(); renderSettimana(); bind();
+  if(!$("tab-me").classList.contains("hidden")) renderMe();
   if(!$("tab-staff").classList.contains("hidden")) renderStaff();
 }
 
@@ -852,13 +951,14 @@ function renderStaff(){
   }
   $("pinBox").innerHTML='<div class="sbox" style="display:flex;justify-content:space-between;align-items:center;gap:10px">'+
     '<b style="color:var(--ok)">Modalità preparatore attiva</b>'+
-    '<button class="xbtn" id="pinOut">esci</button></div>'+
+    '<button class="xbtn" id="pinOut">esci dall\'app</button></div>'+
     '<p class="note">Nelle sezioni Oggi e Settimana compare la ✕ accanto a ogni nome per rimuovere un\'iscrizione. '+
     'Qui sotto: <b>✕</b> toglie un singolo iscritto, <b>SVUOTA ISCRITTI</b> toglie tutti gli iscritti ma lascia il corso aperto, '+
     '<b>TOGLI CORSO</b> annulla il corso per tutti.</p>';
-  $("pinOut").onclick=function(){ adminMode=false; staffView="settimana"; pendingCancel=null; renderAll(); };
+  $("pinOut").onclick=esci;
   renderSubtabs();
   if(staffView==="storico"){ renderStorico(); return; }
+  if(staffView==="atleti"){ renderStaffAtleti(); if(STAFF_ATL===null) rpc("staff_atleti",{p_code:ADMIN_PIN}).then(function(r){ STAFF_ATL=r; renderStaffAtleti(); }).catch(function(e){ STAFF_ATL=[]; setMsg(e.message,"err"); renderStaffAtleti(); }); return; }
 
   const today=todayIdx();
   let h="", tot=0, nOff=0;
@@ -1057,7 +1157,8 @@ function renderSubtabs(){
   if(!adminMode){ $("subtabs").innerHTML=""; return; }
   $("subtabs").innerHTML='<div class="subtabs">'+
     '<button data-v="settimana" class="'+(staffView==="settimana"?"on":"")+'">SETTIMANA</button>'+
-    '<button data-v="storico" class="'+(staffView==="storico"?"on":"")+'">STORICO</button></div>';
+    '<button data-v="storico" class="'+(staffView==="storico"?"on":"")+'">STORICO</button>'+
+    '<button data-v="atleti" class="'+(staffView==="atleti"?"on":"")+'">ATLETI</button></div>';
   document.querySelectorAll("#subtabs button").forEach(function(b){
     b.onclick=async function(){
       staffView=b.dataset.v; renderSubtabs();
@@ -1074,7 +1175,7 @@ function renderSubtabs(){
 
 function apriStaff(){
   document.querySelectorAll("[data-tab]").forEach(function(x){ x.classList.remove("on"); });
-  ["oggi","sett","reg","cibo","resp","auto"].forEach(function(t){
+  ["oggi","sett","reg","cibo","resp","auto","me"].forEach(function(t){
     document.getElementById("tab-"+t).classList.add("hidden"); });
   $("tab-staff").classList.remove("hidden");
   $("staffBtn").classList.add("on");
@@ -1082,6 +1183,298 @@ function apriStaff(){
   renderStaff();
 }
 $("staffBtn").onclick=apriStaff;
+
+/* ===================================================================
+   ACCESSO CON PASSWORD E PAGINA PERSONALE DELL'ATLETA
+   Password atleta = data di nascita ggmmaaaa (verificata su Supabase).
+   Codice staff = ADMIN_PIN.
+   =================================================================== */
+let SESS=null, VIEW=null, STAFF_ATL=null;
+function loadSess(){ try{ return JSON.parse(localStorage.getItem("cp_sess")||"null"); }catch(e){ return null; } }
+function saveSess(s){ try{ localStorage.setItem("cp_sess",JSON.stringify(s)); }catch(e){} }
+async function rpc(fn,body){
+  const r=await fetch(SUPABASE_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:HEAD,body:JSON.stringify(body)});
+  if(!r.ok){
+    const t=await r.text();
+    if(r.status===404) throw new Error("Area personale non ancora attiva: manca lo script su Supabase.");
+    if(t.indexOf("Troppi")>=0) throw new Error("Troppi tentativi: riprova tra un minuto.");
+    if(t.indexOf("PIN")>=0) throw new Error("Codice staff non valido sul database.");
+    if(t.indexOf("Data non valida")>=0) throw new Error("Data non valida: servono 8 cifre (ggmmaaaa).");
+    throw new Error("Errore di collegamento ("+r.status+").");
+  }
+  return await r.json();
+}
+const ICO_ME='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>';
+
+/* ---------- schermata di accesso ---------- */
+function showLogin(){
+  $("login").classList.remove("hidden");
+  $("login").innerHTML='<div class="lg">'+
+    '<div class="ball" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#C8F25A"/><path d="M6 9c6 4 6 18 0 22M34 9c-6 4-6 18 0 22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div>'+
+    '<div class="brand">CT SCALIGERO</div><h1>Corsi Plus</h1>'+
+    '<div class="lgcard" id="lgcard"><h2>Entra nella tua pagina</h2>'+
+    '<p>Qui ti iscrivi ai Plus e trovi i tuoi test e le tue presenze.</p>'+
+    '<label for="pwd">PASSWORD</label>'+
+    '<input id="pwd" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••••••">'+
+    '<button class="btn" id="pwdGo">ENTRA</button>'+
+    '<div class="lgerr" id="lgerr" role="alert"></div>'+
+    '<div class="lghelp">La password è la tua <b>data di nascita</b>: giorno, mese e anno, tutto attaccato.<br>Esempio: 6 ottobre 2010 → <b>06102010</b></div>'+
+    '<p style="margin-top:10px;font-size:13px">Non riesci a entrare? Chiedi a un preparatore.</p></div></div>';
+  const go=$("pwdGo"), inp=$("pwd");
+  inp.onkeydown=function(e){ if(e.key==="Enter") go.click(); };
+  go.onclick=tryLogin;
+  setTimeout(function(){ try{ inp.focus(); }catch(e){} },300);
+}
+function errLogin(t){
+  $("lgerr").textContent=t;
+  const c=$("lgcard"); c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake");
+  $("pwdGo").disabled=false; $("pwdGo").textContent="ENTRA";
+}
+async function tryLogin(){
+  const v=($("pwd").value||"").replace(/\D/g,"");
+  if(v.length!==8){ errLogin("Servono 8 cifre: giorno, mese e anno."); return; }
+  if(v===ADMIN_PIN){ entra({ruolo:"staff"}); return; }
+  $("pwdGo").disabled=true; $("pwdGo").textContent="Controllo…";
+  try{
+    const rows=await rpc("atleta_login",{p_pwd:v});
+    if(!rows.length){ errLogin("Password non riconosciuta. Controlla la data o chiedi a un preparatore."); $("pwd").value=""; return; }
+    if(rows.length===1){ const a=rows[0]; entra({ruolo:"atleta",nome:a.nome,sesso:a.sesso,report:a.report,pwd:v}); return; }
+    // fratelli nati lo stesso giorno: si sceglie il nome
+    $("lgcard").innerHTML='<h2>Chi sei?</h2><p>Questa data vale per più atleti: tocca il tuo nome.</p><div class="chooser">'+
+      rows.map(function(a,i){ return '<button class="btn" data-i="'+i+'">'+a.nome+'</button>'; }).join("")+'</div>';
+    document.querySelectorAll("#lgcard [data-i]").forEach(function(b){
+      b.onclick=function(){ const a=rows[Number(b.dataset.i)]; entra({ruolo:"atleta",nome:a.nome,sesso:a.sesso,report:a.report,pwd:v}); };
+    });
+  }catch(e){ errLogin(e.message); }
+}
+function entra(s){ SESS=s; saveSess(s); applySess(); ricarica().then(renderAll).catch(function(){}); }
+function esci(){ try{ localStorage.removeItem("cp_sess"); }catch(e){} location.reload(); }
+function ensureOption(n){
+  if(!Array.prototype.some.call(sel.options,function(o){ return o.value===n; })){
+    const o=document.createElement("option"); o.value=n; o.textContent=n; sel.appendChild(o);
+  }
+}
+function applySess(){
+  $("login").classList.add("hidden");
+  const staff=SESS.ruolo==="staff";
+  document.body.classList.toggle("is-staff",staff);
+  adminMode=staff;
+  if(staff){ VIEW=null; }
+  else { ensureOption(SESS.nome); sel.value=SESS.nome; VIEW={nome:SESS.nome,report:SESS.report}; }
+  $("staffBtn").classList.toggle("hidden",!staff);
+  $("selWrap").classList.toggle("hidden",!staff);
+  document.querySelectorAll('[data-tab="me"]').forEach(function(x){ x.classList.toggle("hidden",staff); });
+  renderAll();
+  if(!staff && STORICO===null) caricaStorico();
+}
+async function caricaStorico(){
+  try{ STORICO=await loadStorico(); }catch(e){ STORICO=[]; }
+  renderMeBanner(); if(!$("tab-me").classList.contains("hidden")) renderMe();
+}
+
+/* ---------- presenze ai Plus (iscrizioni da titolare) ---------- */
+function presenzeDi(nome){
+  if(!STORICO) return null;
+  const res={fatti:{},prossimi:[],sett:{},tot:0};
+  const gruppi={};
+  STORICO.forEach(function(x){ const k=x.week_key+"|"+x.day+"|"+x.slot; (gruppi[k]=gruppi[k]||[]).push(x); });
+  const now=Date.now();
+  Object.keys(gruppi).forEach(function(k){
+    const p=k.split("|"), di=Number(p[1]), si=Number(p[2]);
+    if(di>4) return;
+    const mon=mondayDaKey(p[0]), mod=(plusGiorno(di,mon)||[])[si];
+    if(!mod || annullato(di,si,p[0],ANN_TUTTI)) return;
+    const tit=gruppi[k].slice(0,POSTI[mod]||8);
+    if(!tit.some(function(x){ return x.nome===nome; })) return;
+    const d=new Date(mon); d.setDate(d.getDate()+di); d.setHours(15+si,30,0,0);
+    if(d.getTime()+3600000<now){ res.fatti[mod]=(res.fatti[mod]||0)+1; res.tot++; res.sett[p[0]]=(res.sett[p[0]]||0)+1; }
+    else res.prossimi.push({d:d,mod:mod,si:si});
+  });
+  res.prossimi.sort(function(a,b){ return a.d-b.d; });
+  return res;
+}
+
+/* ---------- report test ---------- */
+const LIV_TXT={1:"OTTIMO",2:"BUONO",3:"SUFFICIENTE",4:"DA MIGLIORARE"};
+const LIV_COL={1:"#1F6B3A",2:"#5E9C3A",3:"#C9971E",4:"#C4553B"};
+const CONSIGLI={
+  sit:{area:"Flessibilità",testo:"Fai il Protocollo stretching 3-4 volte a settimana, dopo l'allenamento o la sera: in poche settimane si vede la differenza.",tab:"auto",btn:"APRI LO STRETCHING"},
+  salto:{area:"Forza esplosiva delle gambe",testo:"Nei Plus di FORZA lavori su balzi, gradoni e salite: sono proprio quelli che ti servono.",mod:"FORZA"},
+  lancio:{area:"Forza di tronco e braccia",testo:"Scegli i Plus di FORZA (lanci della palla medica) e a casa fai il video di core stability.",mod:"FORZA"},
+  nav86:{area:"Rapidità nei cambi ripetuti",testo:"I Plus di VELOCITÀ con navette e cambi di direzione ti aiutano a restare rapido anche quando sei stanco.",mod:"VELOCITÀ"},
+  sprint:{area:"Velocità",testo:"Nei Plus di VELOCITÀ lavori su partenze e accelerazioni brevi, come in campo.",mod:"VELOCITÀ"},
+  nav54:{area:"Cambi di direzione",testo:"Lavora su frenata e ripartenza: scegli i Plus di VELOCITÀ.",mod:"VELOCITÀ"},
+  beep:{area:"Resistenza",testo:"Per durare di più nei punti lunghi e nei match, scegli più spesso i Plus di RESISTENZA.",mod:"RESISTENZA"},
+  diff:{area:"Tecnica del cambio di direzione",testo:"Perdi tempo quando devi girarti: abbassa il baricentro e fai passi più corti prima di frenare. Nei Plus di VELOCITÀ ci lavoriamo.",mod:"VELOCITÀ"}
+};
+const num=function(v){ return v===null||v===undefined||v==="" ? "—" : String(v).replace(".",","); };
+function analisiTest(rep){
+  if(!rep||!rep.tests) return null;
+  const done=rep.tests.filter(function(t){ return t.val!==null&&t.val!==undefined&&t.liv; });
+  const deboli=done.filter(function(t){ return t.liv>=3; }).sort(function(a,b){ return b.liv-a.liv; });
+  const forti=done.filter(function(t){ return t.liv<=2; });
+  const todo=deboli.map(function(t){ return {k:t.k,nome:t.nome,liv:t.liv}; });
+  if(rep.diff && rep.diff.lettura==="Da correggere") todo.push({k:"diff",nome:"Differenza navetta − sprint",liv:3});
+  const mods=[]; todo.forEach(function(t){ const m=(CONSIGLI[t.k]||{}).mod; if(m&&mods.indexOf(m)<0) mods.push(m); });
+  return {done:done,forti:forti,todo:todo,mods:mods};
+}
+function consiglioPlus(P,weakMods){
+  const M=["FORZA","VELOCITÀ","RESISTENZA"];
+  const c=M.map(function(m){ return P.fatti[m]||0; });
+  const tot3=c.reduce(function(a,b){ return a+b; },0);
+  if(P.tot===0) return {cls:"go",t:"Inizia adesso!",m:"Non hai ancora fatto nessun Plus. Vai in SETTIMANA e iscriviti al primo: con 1-2 Plus a settimana i miglioramenti si vedono."};
+  if(tot3===0) return {cls:"go",t:"Non solo calcettone",m:"Finora hai fatto solo calcettone. Prova anche FORZA, VELOCITÀ e RESISTENZA: sono i Plus che ti fanno migliorare nei test."};
+  const min=Math.min.apply(null,c), max=Math.max.apply(null,c);
+  const meno=M[c.indexOf(min)], piu=M[c.indexOf(max)];
+  const weakLow=(weakMods||[]).slice().sort(function(a,b){ return (P.fatti[a]||0)-(P.fatti[b]||0); })[0];
+  if(tot3>=3 && max/tot3>=0.6) return {cls:"go",t:"Distribuisci meglio gli allenamenti",
+     m:"Stai facendo soprattutto "+piu+" ("+max+" su "+tot3+"). Per migliorare servono obiettivi diversi: la prossima volta scegli "+(weakLow&&weakLow!==piu?weakLow:meno)+"."};
+  if(tot3>=3 && min===0) return {cls:"go",t:"Ti manca un tipo di Plus",m:"Non hai ancora fatto nessun Plus di "+meno+". Prova a inserirlo questa settimana."};
+  if(weakLow && (P.fatti[weakLow]||0)<=min) return {cls:"info",t:"Consiglio dai tuoi test",m:"Dai test ti serve soprattutto "+weakLow+": è il Plus da scegliere più spesso nelle prossime settimane."};
+  if(tot3<3) return {cls:"info",t:"Buon inizio",m:"Continua così e alterna FORZA, VELOCITÀ e RESISTENZA nelle prossime settimane."};
+  return {cls:"ok",t:"Ottima distribuzione!",m:"Stai alternando bene i diversi tipi di Plus. Continua così."};
+}
+function vaiTab(t){ const b=document.querySelector('.tile[data-tab="'+t+'"]'); if(b) b.click(); }
+
+/* ---------- banner in home ---------- */
+function renderMeBanner(){
+  const box=$("meBannerBox");
+  if(!SESS||SESS.ruolo!=="atleta"){ box.innerHTML=""; return; }
+  const A=analisiTest(SESS.report), P=presenzeDi(SESS.nome);
+  const parti=[];
+  if(SESS.report&&SESS.report.giudizio) parti.push("Test: "+SESS.report.giudizio.toLowerCase());
+  if(P) parti.push("Plus fatti: "+P.tot);
+  if(A&&A.todo.length) parti.push(A.todo.length+(A.todo.length===1?" cosa":" cose")+" da migliorare");
+  box.innerHTML='<button class="mebanner" id="meBanner"><span class="ic">'+ICO_ME+'</span><span><b>LA TUA PAGINA</b><span>'+
+    (parti.length?parti.join(" · "):"I tuoi test e le tue presenze ai Plus")+'</span></span><span class="go">›</span></button>';
+  $("meBanner").onclick=function(){ vaiTab("me"); };
+}
+
+/* ---------- pagina personale ---------- */
+function renderMe(){
+  const box=$("meBox");
+  if(!VIEW){ box.innerHTML=""; return; }
+  const rep=VIEW.report, A=analisiTest(rep), P=presenzeDi(VIEW.nome);
+  const nome=VIEW.nome.split(" ").slice(1).join(" ")||VIEW.nome;
+  let h="";
+  if(SESS&&SESS.ruolo==="staff") h+='<div class="staffview"><span>Pagina di '+VIEW.nome+' (vista staff)</span><button class="xbtn" id="backStaff">torna allo staff</button></div>';
+  h+='<div class="mehero"><div class="lab">LA TUA PAGINA</div><div class="nm">'+VIEW.nome+'</div>'+
+     '<div class="mestats"><div><b>'+(P?P.tot:"…")+'</b><span>PLUS FATTI</span></div>'+
+     '<div><b>'+(P?P.prossimi.length:"…")+'</b><span>IN PROGRAMMA</span></div>'+
+     '<div><b>'+(rep&&rep.giudizio?rep.giudizio.charAt(0)+rep.giudizio.slice(1).toLowerCase():"—")+'</b><span>TEST</span></div></div></div>';
+
+  /* --- test --- */
+  h+='<h2>I tuoi test</h2>';
+  if(!A){
+    h+='<div class="card">I risultati dei tuoi test non sono ancora disponibili. Compariranno qui dopo la prossima sessione di test.</div>';
+  } else {
+    if(rep.data_test){ const d=new Date(rep.data_test+"T12:00:00"); h+='<p class="note" style="margin-top:-4px">Test del '+new Intl.DateTimeFormat("it-IT",{day:"numeric",month:"long",year:"numeric"}).format(d)+'. Il livello confronta il tuo risultato con i ragazzi della tua età e del tuo sesso.</p>'; }
+    h+='<div class="tests">';
+    rep.tests.forEach(function(t,i){
+      const ok=t.val!==null&&t.val!==undefined&&t.liv;
+      const lv=ok?t.liv:0;
+      let st='<div class="steps" style="color:'+(LIV_COL[lv]||"#ccc")+'">';
+      for(let s=4;s>=1;s--) st+='<i class="'+(ok&&lv<=s?"on lv"+lv:"")+'" style="animation-delay:'+(0.1*i)+'s"></i>';
+      st+='</div>';
+      h+='<div class="tcard" style="animation-delay:'+(0.05*i)+'s"><div class="tn">'+t.nome+'</div>'+
+         '<div class="tv">'+num(t.val)+(ok?'<small>'+t.u+'</small>':'')+'</div>'+st+
+         '<span class="badge lv'+lv+'">'+(ok?LIV_TXT[lv]:"NON FATTO")+'</span></div>';
+    });
+    h+='</div>';
+    if(A.forti.length){
+      h+='<h3 style="margin-top:18px;color:#1F6B3A">I tuoi punti forti</h3><div class="forti">'+
+         A.forti.map(function(t){ return '<span>'+t.nome+'</span>'; }).join("")+'</div>';
+    }
+    h+='<h2>Cosa devi migliorare</h2>';
+    if(!A.todo.length){
+      h+='<div class="advice ok"><b>Complimenti!</b>Nei test sei andato bene in tutto. Continua ad allenarti con costanza per mantenere questo livello.</div>';
+    } else {
+      A.todo.forEach(function(t,i){
+        const c=CONSIGLI[t.k]||{}; 
+        const act=c.tab?'<button class="act" data-goto="'+c.tab+'">'+c.btn+'</button>'
+                 :(c.mod?'<button class="act" data-goto="sett">ISCRIVITI A UN PLUS DI '+c.mod+'</button>':'');
+        h+='<div class="todo" style="animation-delay:'+(0.07*i)+'s"><span class="n" style="background:'+LIV_COL[t.liv]+'">'+(i+1)+'</span>'+
+           '<div><b>'+(c.area||t.nome)+'</b><div class="note" style="font-style:normal;font-size:13px">'+t.nome+'</div><p>'+(c.testo||"")+'</p>'+act+'</div></div>';
+      });
+    }
+  }
+
+  /* --- presenze --- */
+  h+='<h2>I tuoi Plus</h2>';
+  if(!P){ h+='<div class="card">Carico le tue presenze…</div>'; }
+  else {
+    const mx=Math.max(1,P.fatti.FORZA||0,P.fatti["VELOCITÀ"]||0,P.fatti.RESISTENZA||0,P.fatti.CALCETTONE||0);
+    const COL={"FORZA":"var(--c-forza)","VELOCITÀ":"var(--c-vel)","RESISTENZA":"var(--c-res)","CALCETTONE":"var(--c-cal)"};
+    h+='<div class="card"><div class="mods">'+["FORZA","VELOCITÀ","RESISTENZA","CALCETTONE"].map(function(m,i){
+        const n=P.fatti[m]||0;
+        return '<div class="modrow"><span>'+m.charAt(0)+m.slice(1).toLowerCase()+'</span><span class="mbar"><i style="width:'+(n/mx*100)+'%;background:'+COL[m]+';animation-delay:'+(0.1*i)+'s"></i></span><b>'+n+'</b></div>';
+      }).join("")+'</div>';
+    if(P.prossimi.length){
+      const f=new Intl.DateTimeFormat("it-IT",{weekday:"short",day:"numeric",month:"short"});
+      h+='<div style="margin-top:14px;font-weight:800;font-size:14px;color:var(--dark)">IN PROGRAMMA</div><div class="prossimi">'+
+        P.prossimi.map(function(x){ return '<span>'+f.format(x.d)+' '+SLOTS[x.si].split(" ")[0]+' · '+x.mod.toLowerCase()+'</span>'; }).join("")+'</div>';
+    }
+    h+='</div>';
+    const C=consiglioPlus(P,A?A.mods:[]);
+    h+='<div class="advice '+C.cls+'"><b>'+C.t+'</b>'+C.m+'</div>';
+    h+='<button class="btn" data-goto="sett" style="--mc:var(--dark);margin-top:14px">ISCRIVITI AI PLUS DELLA SETTIMANA</button>';
+    h+='<p class="note" style="margin-top:10px">Le presenze sono contate dalle iscrizioni da titolare (non dalle riserve). Se ti iscrivi e poi non vieni, avvisa sempre un preparatore.</p>';
+  }
+  box.innerHTML=h;
+  box.querySelectorAll("[data-goto]").forEach(function(b){ b.onclick=function(){ vaiTab(b.dataset.goto); }; });
+  if($("backStaff")) $("backStaff").onclick=function(){ VIEW=null; staffView="atleti"; apriStaff(); };
+}
+function openMe(){
+  ["oggi","sett","reg","cibo","resp","auto"].forEach(function(t){ $("tab-"+t).classList.add("hidden"); });
+  $("tab-staff").classList.add("hidden"); $("tab-me").classList.remove("hidden");
+  document.querySelectorAll("[data-tab]").forEach(function(x){ x.classList.toggle("on", x.dataset.tab==="me"); });
+  renderMe();
+  const y=$("tab-me").getBoundingClientRect().top+window.scrollY-12;
+  window.scrollTo(0,Math.max(0,y));
+  if(STORICO===null) caricaStorico();
+}
+
+/* ---------- staff: elenco atleti, date di nascita, vista pagina ---------- */
+function renderStaffAtleti(){
+  const box=$("staffBox");
+  if(STAFF_ATL===null){ box.innerHTML='<div class="sbox">Carico gli atleti…</div>'; return; }
+  const byName={}; STAFF_ATL.forEach(function(a){ byName[a.nome]=a; });
+  const nomi=ATLETI.slice(); STAFF_ATL.forEach(function(a){ if(nomi.indexOf(a.nome)<0) nomi.push(a.nome); });
+  nomi.sort();
+  const miss=nomi.filter(function(n){ return !(byName[n]&&byName[n].nascita); });
+  let h='<div class="kpi"><div><b>'+nomi.length+'</b><span>ATLETI</span></div>'+
+        '<div><b>'+(nomi.length-miss.length)+'</b><span>POSSONO ENTRARE</span></div>'+
+        '<div style="background:'+(miss.length?'var(--terra)':'var(--dark)')+'"><b>'+miss.length+'</b><span>SENZA DATA</span></div></div>';
+  if(miss.length) h+='<p class="note">Chi è senza data di nascita non può entrare nell\'app: inseriscila con <b>DATA</b> (8 cifre, es. 06102010).</p>';
+  h+='<div class="sbox">';
+  nomi.forEach(function(n,i){
+    const a=byName[n]||{}; const d=a.nascita;
+    const g=a.report&&a.report.giudizio;
+    h+='<div class="atrow"><span class="an">'+n+(g?' <span class="badge lv'+({OTTIMO:1,BUONO:2,SUFFICIENTE:3,SCARSO:4}[g]||0)+'" style="font-size:10px;padding:2px 7px">'+g+'</span>':'')+'</span>'+
+       '<span class="ad'+(d?'':' miss')+'">'+(d?d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):'manca la data')+'</span>'+
+       '<button class="sbtn ghost" data-pg="'+i+'">PAGINA</button>'+
+       '<button class="sbtn" data-dt="'+i+'">DATA</button>'+
+       '<span class="dtbox hidden" id="dt'+i+'"><input inputmode="numeric" maxlength="8" placeholder="ggmmaaaa" value="'+(d||"")+'"> <button class="sbtn ok" data-sv="'+i+'">SALVA</button></span></div>';
+  });
+  h+='</div>';
+  box.innerHTML=h;
+  box.querySelectorAll("[data-dt]").forEach(function(b){ b.onclick=function(){ $("dt"+b.dataset.dt).classList.toggle("hidden"); }; });
+  box.querySelectorAll("[data-sv]").forEach(function(b){
+    b.onclick=async function(){
+      const n=nomi[Number(b.dataset.sv)], v=$("dt"+b.dataset.sv).querySelector("input").value.replace(/\D/g,"");
+      if(v.length!==8){ setMsg("Servono 8 cifre: ggmmaaaa.","err"); return; }
+      b.disabled=true;
+      try{ await rpc("staff_set_nascita",{p_code:ADMIN_PIN,p_nome:n,p_nascita:v}); STAFF_ATL=await rpc("staff_atleti",{p_code:ADMIN_PIN}); setMsg("Data salvata: "+n+" ora può entrare.","ok"); }
+      catch(e){ setMsg(e.message,"err"); }
+      renderStaffAtleti();
+    };
+  });
+  box.querySelectorAll("[data-pg]").forEach(function(b){
+    b.onclick=function(){ const n=nomi[Number(b.dataset.pg)], a=byName[n]||{}; VIEW={nome:n,report:a.report||null}; openMe(); };
+  });
+}
+
+$("outBtn").onclick=esci;
 
 /* poster ingrandito */
 $("posterBtn").onclick=function(){
@@ -1095,7 +1488,8 @@ document.querySelectorAll("[data-tab]").forEach(function(b){
     document.querySelectorAll("[data-tab]").forEach(function(x){ x.classList.toggle("on", x.dataset.tab===b.dataset.tab); });
     $("tab-staff").classList.add("hidden");
     $("staffBtn").classList.remove("on");
-    ["oggi","sett","reg","cibo","resp","auto"].forEach(function(t){
+    if(b.dataset.tab==="me"){ if(SESS&&SESS.ruolo==="atleta") VIEW={nome:SESS.nome,report:SESS.report}; openMe(); return; }
+    ["oggi","sett","reg","cibo","resp","auto","me"].forEach(function(t){
       document.getElementById("tab-"+t).classList.toggle("hidden", t!==b.dataset.tab);
     });
     window.scrollTo(0,0);
@@ -1104,8 +1498,17 @@ document.querySelectorAll("[data-tab]").forEach(function(b){
 
 (async function start(){
   if(!CONFIGURED){ renderAll(); return; }
+  SESS=loadSess();
+  if(!SESS) showLogin(); else applySess();
   try{ await ricarica(); }catch(e){ setMsg(e.message,"err"); }
-  renderAll();
+  if(SESS) renderAll();
+  // aggiorna il report dell'atleta (se i test sono stati aggiornati)
+  if(SESS&&SESS.ruolo==="atleta"&&SESS.pwd){
+    rpc("atleta_login",{p_pwd:SESS.pwd}).then(function(rows){
+      const a=rows.filter(function(x){ return x.nome===SESS.nome; })[0];
+      if(a){ SESS.report=a.report; saveSess(SESS); VIEW={nome:SESS.nome,report:a.report}; renderAll(); }
+    }).catch(function(){});
+  }
   setInterval(async function(){ try{ await ricarica(); renderAll(); }catch(e){} },30000);
 })();
 </script>
