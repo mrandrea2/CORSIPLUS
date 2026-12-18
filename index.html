@@ -289,6 +289,17 @@
   .tile.t-me small{display:block;font-family:"Barlow",sans-serif;font-weight:600;font-size:13px;letter-spacing:0;opacity:.9;white-space:normal}
   .tile.t-me .go{margin-left:auto;font-size:30px;animation:nudge 1.4s ease-in-out infinite}
   @keyframes nudge{50%{transform:translateX(5px)}}
+  /* ---------- TASTO VISUAL TRAINING ---------- */
+  .tile.t-vis{grid-column:1/-1;min-height:84px;flex-direction:row;align-items:center;gap:14px;font-size:22px!important;
+    text-decoration:none;background:linear-gradient(120deg,#10204A,#1E5A8C,#10204A);background-size:250% 100%;animation:flow 7s ease infinite}
+  .tile.t-vis:before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);animation:shine 3.6s ease-in-out infinite}
+  .tile.t-vis svg.i{background:#C8F25A;color:#10204A}
+  .tile.t-vis .pupil{fill:currentColor;stroke:none;transform-box:fill-box;transform-origin:center;animation:look 2.4s ease-in-out infinite}
+  @keyframes look{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+  .tile.t-vis small{display:block;font-family:"Barlow",sans-serif;font-weight:600;font-size:13px;letter-spacing:0;opacity:.9;white-space:normal}
+  .tile.t-vis .go{margin-left:auto;font-size:26px;color:#C8F25A;animation:nudge 1.4s ease-in-out infinite}
+  @media (prefers-reduced-motion:reduce){.tile.t-vis,.tile.t-vis:before,.tile.t-vis .pupil,.tile.t-vis .go{animation:none}}
   .mebanner{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;width:100%;margin-top:16px;padding:16px;border:0;border-radius:var(--r);
     cursor:pointer;text-align:left;color:#fff;box-shadow:var(--shadow);background:linear-gradient(120deg,#C4553B,#E07A52)}
   .mebanner:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
@@ -377,6 +388,7 @@
 
   <div class="tiles" role="navigation" aria-label="Sezioni">
     <button class="tile t-me" data-tab="me"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>LA MIA PAGINA<small>I miei test e le mie presenze ai Plus</small></span><span class="go" aria-hidden="true">›</span></button>
+    <a class="tile t-vis" href="https://cts-visual-training.vercel.app/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle class="pupil" cx="12" cy="12" r="3"/></svg><span>VISUAL TRAINING<small>Allena occhi e reattività</small></span><span class="go" aria-hidden="true">↗</span></a>
     <button class="tile t-oggi on" data-tab="oggi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15.5" r="2"/></svg>OGGI</button>
     <button class="tile t-sett" data-tab="sett"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"/></svg>SETTIMANA</button>
     <button class="tile t-reg" data-tab="reg"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 6l1.2 1.2L7.5 5M4 12l1.2 1.2L7.5 11M4 18l1.2 1.2L7.5 17"/></svg>REGOLE</button>
