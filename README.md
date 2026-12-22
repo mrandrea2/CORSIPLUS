@@ -1,7 +1,22 @@
 # Corsi Plus · CT Scaligero
 
-Web app di iscrizione ai corsi Plus per gli agonisti. Nessun login: l'atleta sceglie
-il proprio nome da un elenco e si iscrive alle sessioni della settimana in corso.
+Web app di iscrizione ai corsi Plus per gli agonisti. L'atleta entra con la data di nascita
+(ggmmaaaa), lo staff con il codice staff.
+
+**File da tenere insieme nel repository:** `index.html`, `archivo.woff2` (carattere), `logo.png`,
+le tre `icona-*.png`, `manifest.webmanifest`, `protocollo-stretching.jpg`.
+
+## Sezioni
+
+| Sezione | Cosa contiene |
+|---|---|
+| **Iscriviti** | Prossimo Plus, giorni della settimana, posti (una pallina = un posto occupato) |
+| **La mia pagina** | Consiglio, Plus fatti per tipo, ultime 8 settimane, test e cosa migliorare |
+| **Allenati** | Visual training, stretching guidato con timer, video, respirazioni |
+| **Guida** | Regole dei Plus, merenda e pasti |
+| **Staff** | Quadro della settimana, presenze, atleti e date di nascita, chiusura di una giornata intera |
+
+A Plus iniziato gli atleti non possono piu' iscriversi; lo staff si'.
 
 ## Regole
 
