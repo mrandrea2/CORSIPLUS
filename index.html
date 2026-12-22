@@ -640,8 +640,6 @@ const nm=function(m){ return m.charAt(0)+m.slice(1).toLowerCase(); };          /
 const mk=function(m){ return "m-"+m.replace("À","A"); };
 const ico=function(p,c){ return '<svg class="i '+(c||"")+'" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'; };
 const MODS=["FORZA","VELOCITÀ","RESISTENZA","CALCETTONE"];
-const COSA={"FORZA":"Balzi, gradoni, salite e lanci","VELOCITÀ":"Partenze, scatti e cambi di direzione",
-  "RESISTENZA":"Lavoro intermittente, come in partita","CALCETTONE":"La partita del venerdì"};
 const GG=["Lun","Mar","Mer","Gio","Ven"];
 const LINEE='<svg class="linee" viewBox="0 0 390 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 232 410 176M58 280 128 -20M330 240 372 -20M94 128 352 92M222 111 244 206"/></svg>';
 const PALLA='<svg class="palla-g" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#EEE300"/><path d="M5 8c8 6 8 18 0 24M35 8c-8 6-8 18 0 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>';
@@ -839,7 +837,7 @@ function sesHTML(di,si,utili){
       const t=o.nome===me&&!isStaff();
       return t?'<b>tu</b>':esc(o.nome); }).join(", "); };
   let h='<article class="ses '+mk(x.mod)+(x.mia&&!isStaff()?" mia":"")+(LAMPO===key?" lampo":"")+'">'+testa+'<div class="corpo"><h4>'+nm(x.mod)+
-    (utili.indexOf(x.mod)>=0&&!x.mia&&!gia?'<span class="utile">Utile per i tuoi test</span>':'')+'</h4><p class="fai">'+COSA[x.mod]+'</p>'+
+    (utili.indexOf(x.mod)>=0&&!x.mia&&!gia?'<span class="utile">Utile per i tuoi test</span>':'')+'</h4>'+
     palle(x)+'<p class="conta">'+contaTxt(x)+'</p>'+
     (x.tit.length?'<p class="nomi">'+nomi(x.tit)+'</p>':'')+
     (x.ris.length?'<p class="nomi">In riserva: '+nomi(x.ris)+'</p>':'');
@@ -951,13 +949,13 @@ function presenzeDi(nome){
 const LIV_TXT={1:"Ottimo",2:"Buono",3:"Sufficiente",4:"Da migliorare"};
 const CONSIGLI={
   sit:{testo:"Fai il protocollo stretching 3-4 volte a settimana, dopo l'allenamento o la sera: in poche settimane si vede la differenza.",str:1},
-  salto:{testo:"Nei Plus di Forza lavori su balzi, gradoni e salite: sono proprio quelli che ti servono.",mod:"FORZA"},
-  lancio:{testo:"Scegli i Plus di Forza (lanci della palla medica) e a casa fai il video di core stability.",mod:"FORZA"},
-  nav86:{testo:"I Plus di Velocità con navette e cambi di direzione ti aiutano a restare rapido anche quando sei stanco.",mod:"VELOCITÀ"},
-  sprint:{testo:"Nei Plus di Velocità lavori su partenze e accelerazioni brevi, come in campo.",mod:"VELOCITÀ"},
-  nav54:{testo:"Lavora su frenata e ripartenza: scegli i Plus di Velocità.",mod:"VELOCITÀ"},
-  beep:{testo:"Per durare di più nei punti lunghi e nei match, scegli più spesso i Plus di Resistenza.",mod:"RESISTENZA"},
-  diff:{testo:"Perdi tempo quando devi girarti: abbassa il baricentro e fai passi più corti prima di frenare. Nei Plus di Velocità ci lavoriamo.",mod:"VELOCITÀ"}
+  salto:{testo:"Scegli più spesso i Plus di Forza.",mod:"FORZA"},
+  lancio:{testo:"Scegli più spesso i Plus di Forza.",mod:"FORZA"},
+  nav86:{testo:"Scegli più spesso i Plus di Velocità.",mod:"VELOCITÀ"},
+  sprint:{testo:"Scegli più spesso i Plus di Velocità.",mod:"VELOCITÀ"},
+  nav54:{testo:"Scegli più spesso i Plus di Velocità.",mod:"VELOCITÀ"},
+  beep:{testo:"Scegli più spesso i Plus di Resistenza.",mod:"RESISTENZA"},
+  diff:{testo:"Perdi tempo nei cambi di direzione: scegli più spesso i Plus di Velocità.",mod:"VELOCITÀ"}
 };
 const AREA={sit:"Flessibilità",salto:"Forza esplosiva delle gambe",lancio:"Forza di tronco e braccia",nav86:"Rapidità nei cambi ripetuti",
   sprint:"Velocità",nav54:"Cambi di direzione",beep:"Resistenza",diff:"Tecnica del cambio di direzione"};
