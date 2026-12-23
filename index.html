@@ -298,6 +298,7 @@ dialog .az{display:grid;gap:8px;margin-top:18px}
 
 .titsett{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;margin:22px 0 4px}
 .titsett h2{margin:0}
+.giorni .on em u{color:var(--palla)}
 </style>
 </head>
 <body>
@@ -693,7 +694,11 @@ function chiedi(titolo,testo,azioni){
 async function ricarica(){
   try{
     const res=await Promise.all([loadIscrizioni(),loadAnnullati(false)]);
-    DATA=res[0]; ANNULLATI=res[1]; STATO="ok";
+    DATA=res[0]; ANNULLATI=res[1];
+    if(STATO!=="ok"&&[0,1,2].every(function(si){ return annullato(GIORNO,si); })){   // primo caricamento: salta i giorni chiusi
+      for(let di=GIORNO+1;di<5;di++) if([0,1,2].some(function(si){ return !annullato(di,si); })){ GIORNO=di; break; }
+    }
+    STATO="ok";
     if(STORICO) STORICO=STORICO.filter(function(x){ return x.week_key!==WEEK_KEY; }).concat(DATA);
   }catch(e){ if(STATO!=="ok") STATO="errore"; throw e; }
 }
@@ -769,6 +774,10 @@ function renderCampo(){
     return;
   }
   const P=mieiProssimi();
+  if(STATO==="ok"&&!P.length&&!GG.some(function(_,di){ return [0,1,2].some(function(si){ return !annullato(di,si)&&!finito(di,si); }); })){
+    c.innerHTML=LINEE+PALLA+'<div class="wrap"><p class="cosa">'+(IS_WEEKEND?"Prossima settimana":"Questa settimana")+'</p><div class="grande">Plus in pausa</div><p class="quando" style="max-width:26ch">Non ci sono altri corsi. Le iscrizioni aprono di sabato.</p></div>';
+    return;
+  }
   if(!P.length){
     c.innerHTML=LINEE+PALLA+'<div class="wrap"><p class="cosa">'+(IS_WEEKEND?"Prossima settimana":"Questa settimana")+'</p>'+
       '<div class="grande">Scegli il tuo Plus</div><p class="quando" style="max-width:26ch">'+(STATO==="ok"?"Per ora nessuna iscrizione":STATO==="errore"?"Connessione assente":"Controllo le tue iscrizioni…")+'</p></div>';
@@ -869,8 +878,10 @@ function renderPlus(){
   }
   const A=SESS&&SESS.report?analisiTest(SESS.report):null, utili=A&&!isStaff()?A.mods:[];
   let h='<div class="titgiorno"><h3>'+DAYS[GIORNO]+' '+fmt.format(dateOf(GIORNO))+'</h3></div>';
-  for(let si=0;si<3;si++) h+=sesHTML(GIORNO,si,utili);
-  h+='<div class="campo8"><span>Se non fai il Plus, al <b>campo 8</b> si lavora su <b>'+nm(THEMES[GRID[weekLetter()][GIORNO]])+'</b>.</span></div>';
+  const chiuso=[0,1,2].every(function(si){ return annullato(GIORNO,si); });
+  if(chiuso) h+='<div class="carta"><b>Nessun Plus in questo giorno.</b><p class="sotto">Scegli un altro giorno della settimana.</p></div>';
+  else { for(let si=0;si<3;si++) h+=sesHTML(GIORNO,si,utili);
+  h+='<div class="campo8"><span>Se non fai il Plus, al <b>campo 8</b> si lavora su <b>'+nm(THEMES[GRID[weekLetter()][GIORNO]])+'</b>.</span></div>'; }
   box.innerHTML=h; NUOVA=null;
   box.querySelectorAll("[data-go]").forEach(function(b){ b.onclick=function(){ iscriviti(b); }; });
   box.querySelectorAll("[data-undo]").forEach(function(b){ b.onclick=function(){ annulla(b.dataset.undo); }; });
